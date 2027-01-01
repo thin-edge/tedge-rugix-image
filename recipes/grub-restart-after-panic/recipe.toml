@@ -1,0 +1,4 @@
+#:schema https://raw.githubusercontent.com/rugix/rugix-bakery/refs/tags/v0.9.0/schemas/rugix-bakery-recipe.schema.json
+description = "Restart if the system can't start, so that Grub goes back to the previous slot"
+# Runs after core/debian-grub-setup, which installs the boot script
+priority = -1_500_000
