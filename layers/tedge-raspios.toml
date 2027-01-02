@@ -16,6 +16,9 @@ recipes = [
     # including it for tryboot
     "core/rpi-uboot-setup",
 
+    # Onboard to Cumulocity on the first start (only if it is configured)
+    "tedge-rugix-core/fdo",
+
     # SBOM
     "rugix-extra/simple-sbom",
 

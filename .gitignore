@@ -1,6 +1,7 @@
 /.rugpi
 /.rugix
 /build
+/packages
 build.log
 .image
 *.sbom.txt

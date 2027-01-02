@@ -124,6 +124,27 @@ To build an image with the latest pre-release version from the [main channel](ht
 TEDGE_INSTALL_CHANNEL=main
 ```
 
+### Building images which onboard themselves to Cumulocity
+
+An image can include the `fdo` client, which onboards a device to Cumulocity on its first start using FIDO Device Onboard (FDO), so nobody has to log in to the device.
+
+1. Put the Debian package of the client for the architecture of the image in the `packages` folder, e.g. `packages/fdo_0.2.0_arm64.deb`
+
+    The folder will not be committed to the repo
+
+2. Set the address of the factory server in the `.env` file
+
+    ```sh
+    FDO_MFG_URL=https://factory.example.com
+    ```
+
+3. Build the image as usual
+
+The system `tedge-raspios-armhf` (Raspberry Pi 1 and Zero) does not support it.
+If you set `FDO_FACTORY_TOKEN`, then you should not make the image public, as it would expose the token!
+
+See the [fdo recipe](https://github.com/thin-edge/tedge-rugix-core/tree/v0.9#fdo) for what the device does on its first start.
+
 ### Building for your specific device type
 
 The different image options can be confusing, so to help users a few device specific tasks were created to help you pick the correct image.
